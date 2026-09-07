@@ -138,7 +138,7 @@ class DomainHubScreen extends ConsumerWidget {
                           ),
                         ),
                       ),
-                    ).animate(delay: Duration(milliseconds: i * 30)).fadeIn();
+                    ).animate(delay: Duration(milliseconds: (i < 12 ? i * 30 : 0))).fadeIn();
                   },
                 );
               },

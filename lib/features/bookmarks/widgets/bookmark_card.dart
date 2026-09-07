@@ -60,7 +60,7 @@ class BookmarkCard extends StatelessWidget {
         break;
     }
     return card
-        .animate(delay: Duration(milliseconds: index * 40))
+        .animate(delay: Duration(milliseconds: (index < 12 ? index * 40 : 0)))
         .fadeIn(duration: 300.ms)
         .slideX(begin: -0.1);
   }

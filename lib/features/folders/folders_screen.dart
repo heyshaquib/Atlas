@@ -109,7 +109,7 @@ class FoldersScreen extends ConsumerWidget {
                         ),
                       ),
                     )
-                        .animate(delay: Duration(milliseconds: i * 60))
+                        .animate(delay: Duration(milliseconds: (i < 12 ? i * 60 : 0)))
                         .fadeIn()
                         .scale(begin: const Offset(0.8, 0.8));
                   },
@@ -196,7 +196,7 @@ class FoldersScreen extends ConsumerWidget {
                         ),
                       ),
                     )
-                        .animate(delay: Duration(milliseconds: i * 50))
+                        .animate(delay: Duration(milliseconds: (i < 12 ? i * 50 : 0)))
                         .fadeIn()
                         .scale(begin: const Offset(0.9, 0.9));
                   },

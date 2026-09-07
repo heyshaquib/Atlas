@@ -155,6 +155,6 @@ class _StatCard extends StatelessWidget {
           ],
         ),
       ),
-    ).animate(delay: Duration(milliseconds: index * 60)).fadeIn().scale(begin: const Offset(0.9, 0.9));
+    ).animate(delay: Duration(milliseconds: (index < 12 ? index * 60 : 0))).fadeIn().scale(begin: const Offset(0.9, 0.9));
   }
 }
