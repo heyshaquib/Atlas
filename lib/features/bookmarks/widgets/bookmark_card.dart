@@ -10,7 +10,6 @@ import 'package:atlas/core/utils/utils.dart';
 class BookmarkCard extends StatelessWidget {
   final Bookmark bookmark;
   final ViewMode viewMode;
-  final int index;
   final String? folderColorHex;
   final bool isSelected;
   final bool isMultiSelectMode;
@@ -24,7 +23,6 @@ class BookmarkCard extends StatelessWidget {
     super.key,
     required this.bookmark,
     required this.viewMode,
-    required this.index,
     this.folderColorHex,
     this.isSelected = false,
     this.isMultiSelectMode = false,
@@ -47,22 +45,14 @@ class BookmarkCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget card;
     switch (viewMode) {
       case ViewMode.list:
-        card = _buildListCard(context);
-        break;
+        return _buildListCard(context);
       case ViewMode.grid:
-        card = _buildGridCard(context);
-        break;
+        return _buildGridCard(context);
       case ViewMode.masonry:
-        card = _buildMasonryCard(context);
-        break;
+        return _buildMasonryCard(context);
     }
-    return card
-        .animate(delay: Duration(milliseconds: (index < 12 ? index * 40 : 0)))
-        .fadeIn(duration: 300.ms)
-        .slideX(begin: -0.1);
   }
 
   Widget _buildListCard(BuildContext context) {

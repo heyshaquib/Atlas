@@ -177,7 +177,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
         return ListView.builder(
           padding: const EdgeInsets.only(bottom: 80),
           itemCount: bookmarks.length,
-          itemBuilder: (ctx, i) => _buildCard(bookmarks[i], ViewMode.list, i,
+          itemBuilder: (ctx, i) => _buildCard(bookmarks[i], ViewMode.list,
               selected, isMulti, db),
         );
       case ViewMode.grid:
@@ -187,7 +187,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
           mainAxisSpacing: 4,
           crossAxisSpacing: 4,
           itemCount: bookmarks.length,
-          itemBuilder: (ctx, i) => _buildCard(bookmarks[i], ViewMode.grid, i,
+          itemBuilder: (ctx, i) => _buildCard(bookmarks[i], ViewMode.grid,
               selected, isMulti, db),
         );
       case ViewMode.masonry:
@@ -197,17 +197,16 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
               crossAxisCount: 2),
           itemCount: bookmarks.length,
           itemBuilder: (ctx, i) => _buildCard(bookmarks[i], ViewMode.masonry,
-              i, selected, isMulti, db),
+              selected, isMulti, db),
         );
     }
   }
 
-  Widget _buildCard(Bookmark bm, ViewMode mode, int index,
+  Widget _buildCard(Bookmark bm, ViewMode mode,
       Set<int> selected, bool isMulti, AppDatabase db) {
     return BookmarkCard(
       bookmark: bm,
       viewMode: mode,
-      index: index,
       isSelected: selected.contains(bm.id),
       isMultiSelectMode: isMulti,
       onTap: () {
@@ -376,7 +375,6 @@ class _FolderBookmarksPage extends ConsumerWidget {
             itemBuilder: (ctx, i) => BookmarkCard(
               bookmark: list[i],
               viewMode: ViewMode.list,
-              index: i,
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(

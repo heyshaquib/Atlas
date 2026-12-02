@@ -171,7 +171,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           itemBuilder: (ctx, i) => BookmarkCard(
             bookmark: list[i],
             viewMode: ViewMode.list,
-            index: i,
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(

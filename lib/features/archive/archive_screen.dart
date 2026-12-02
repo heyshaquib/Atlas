@@ -46,18 +46,17 @@ class ArchiveScreen extends ConsumerWidget {
 
           return ListView.builder(
             itemCount: list.length,
-            itemBuilder: (ctx, i) => _buildSwipeableCard(context, db, list[i], i, ViewMode.list, cs),
+            itemBuilder: (ctx, i) => _buildSwipeableCard(context, db, list[i], ViewMode.list, cs),
           );
         },
       ),
     ).animate().fadeIn(duration: 300.ms);
   }
 
-  Widget _buildSwipeableCard(BuildContext context, AppDatabase db, Bookmark bookmark, int index, ViewMode viewMode, ColorScheme cs) {
+  Widget _buildSwipeableCard(BuildContext context, AppDatabase db, Bookmark bookmark, ViewMode viewMode, ColorScheme cs) {
     final card = BookmarkCard(
       bookmark: bookmark,
       viewMode: viewMode,
-      index: index,
       disableSwipe: true,
       onTap: () => Navigator.push(
         context,

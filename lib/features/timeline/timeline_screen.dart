@@ -87,7 +87,6 @@ class TimelineScreen extends ConsumerWidget {
                           return BookmarkCard(
                             bookmark: bm,
                             viewMode: ViewMode.list,
-                            index: i,
                             onTap: () => Navigator.push(
                               context,
                               MaterialPageRoute(

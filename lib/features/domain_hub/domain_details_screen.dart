@@ -97,7 +97,6 @@ class DomainDetailsScreen extends ConsumerWidget {
                   itemBuilder: (ctx, i) => BookmarkCard(
                     bookmark: list[i],
                     viewMode: ViewMode.list,
-                    index: i,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(

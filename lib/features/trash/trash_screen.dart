@@ -122,7 +122,7 @@ class TrashScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
-              ).animate(delay: Duration(milliseconds: (i < 12 ? i * 40 : 0))).fadeIn();
+              );
             },
           );
         },

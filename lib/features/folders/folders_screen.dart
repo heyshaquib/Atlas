@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:atlas/app.dart';
 import 'package:atlas/core/database/app_database.dart';
 import 'package:atlas/core/models/models.dart';
@@ -108,10 +107,7 @@ class FoldersScreen extends ConsumerWidget {
                           ),
                         ),
                       ),
-                    )
-                        .animate(delay: Duration(milliseconds: (i < 12 ? i * 60 : 0)))
-                        .fadeIn()
-                        .scale(begin: const Offset(0.8, 0.8));
+                    );
                   },
                 ),
                 loading: () => const Center(child: CircularProgressIndicator()),
@@ -195,10 +191,7 @@ class FoldersScreen extends ConsumerWidget {
                           ),
                         ),
                       ),
-                    )
-                        .animate(delay: Duration(milliseconds: (i < 12 ? i * 50 : 0)))
-                        .fadeIn()
-                        .scale(begin: const Offset(0.9, 0.9));
+                    );
                   },
                 );
               },
@@ -259,7 +252,6 @@ class _SmartCollectionPage extends ConsumerWidget {
             itemBuilder: (ctx, i) => BookmarkCard(
               bookmark: list[i],
               viewMode: ViewMode.list,
-              index: i,
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -297,7 +289,6 @@ class _FolderBookmarksPage extends ConsumerWidget {
             itemBuilder: (ctx, i) => BookmarkCard(
               bookmark: list[i],
               viewMode: ViewMode.list,
-              index: i,
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(
